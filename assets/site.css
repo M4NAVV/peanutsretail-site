@@ -118,8 +118,12 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--green)}
 /* brand grid */
 .lead{margin-top:28px;max-width:62ch;color:var(--body)}
 .grid{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+/* the brand wall: when the last logo is alone on its row it fills the row, centred, at every width (4, 3 or 2 across);
+   tied to "alone on the row", never to a brand count, so any number of brands lays out whole (26 Dec, T128) */
+.grid .cell:last-child:nth-child(4n+1){grid-column:1 / -1}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}
-  .grid .cell:last-child:nth-child(3n+1){grid-column:1 / -1}}   /* 16 brands: the lone last logo spans its row */
+  .grid .cell:last-child:nth-child(4n+1){grid-column:auto}
+  .grid .cell:last-child:nth-child(3n+1){grid-column:1 / -1}}
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
 .cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:26px 22px 20px;display:grid;grid-template-rows:96px auto;gap:14px;min-width:0;transition:background .2s}
 .cell:hover{background:var(--stone)}
@@ -803,9 +807,10 @@ html,body{overflow-x:clip}
   .figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:0;row-gap:28px}
   .fig{justify-items:center;text-align:center}
   .fig:nth-child(even){border-left:1px solid var(--rule)}
-  /* brand wall: sixteen logos, two across, eight even rows, no orphan (four across was too small to read) */
+  /* brand wall: two across (four across was too small to read); a lone last logo fills its row, centred */
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid .cell:last-child:nth-child(3n+1){grid-column:auto}
+  .grid .cell:last-child:nth-child(3n+1),.grid .cell:last-child:nth-child(4n+1){grid-column:auto}
+  .grid .cell:last-child:nth-child(2n+1){grid-column:1 / -1}
   .cell{grid-template-rows:56px;padding:12px 10px}
   .cell .lg .lg-img{width:calc(var(--w) * .9);max-width:80%}
   /* landmarks: a two-by-two grid, nothing scrolls sideways */
